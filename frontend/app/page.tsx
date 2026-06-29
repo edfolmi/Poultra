@@ -52,6 +52,7 @@ import {
   Legend 
 } from "recharts";
 import { motion, AnimatePresence } from "framer-motion";
+import { API_BASE } from "./config";
 
 // --- Types & Interfaces ---
 interface Recommendation {
@@ -2788,7 +2789,7 @@ export default function Home() {
     }));
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/assistant/chat", {
+      const response = await fetch(`${API_BASE}/assistant/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
